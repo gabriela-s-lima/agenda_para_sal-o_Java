@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda PWA</title>
+    <meta name="description" content="Sua agenda pessoal sempre sincronizada">
+    <meta name="theme-color" content="#2196F3">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Ícones PWA -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1><i class="fas fa-calendar-alt"></i> Agenda PWA</h1>
+            <button id="addEventBtn" class="btn-primary">
+                <i class="fas fa-plus"></i> Novo Evento
+            </button>
+        </header>
+
+        <!-- Navegação -->
+        <nav class="app-nav">
+            <button class="nav-btn active" data-view="calendar">
+                <i class="fas fa-calendar"></i> Calendário
+            </button>
+            <button class="nav-btn" data-view="list">
+                <i class="fas fa-list"></i> Lista
+            </button>
+        </nav>
+
+        <!-- Conteúdo Principal -->
+        <main class="app-main">
+            <!-- Vista do Calendário -->
+            <div id="calendarView" class="view active">
+                <div class="calendar-header">
+                    <button id="prevMonth" class="btn-icon"><i class="fas fa-chevron-left"></i></button>
+                    <h2 id="currentMonth">Dezembro 2024</h2>
+                    <button id="nextMonth" class="btn-icon"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Dias do calendário serão gerados dinamicamente -->
+                </div>
+            </div>
+
+            <!-- Vista da Lista -->
+            <div id="listView" class="view">
+                <div class="list-header">
+                    <h3>Próximos Eventos</h3>
+                    <select id="filterEvents">
+                        <option value="all">Todos</option>
+                        <option value="today">Hoje</option>
+                        <option value="week">Esta Semana</option>
+                        <option value="month">Este Mês</option>
+                    </select>
+                </div>
+                <div class="events-list" id="eventsList">
+                    <!-- Lista de eventos será gerada dinamicamente -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Modal para Adicionar/Editar Evento -->
+        <div id="eventModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Novo Evento</h3>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+                <form id="eventForm">
+                    <div class="form-group">
+                        <label for="eventTitle">Título</label>
+                        <input type="text" id="eventTitle" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventDescription">Descrição</label>
+                        <textarea id="eventDescription" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventDate">Data</label>
+                            <input type="date" id="eventDate" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="eventTime">Hora</label>
+                            <input type="time" id="eventTime" name="time">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventPriority">Prioridade</label>
+                        <select id="eventPriority" name="priority">
+                            <option value="LOW">Baixa</option>
+                            <option value="MEDIUM" selected>Média</option>
+                            <option value="HIGH">Alta</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelEvent">Cancelar</button>
+                        <button type="submit" class="btn-primary">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Toast para notificações -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <!-- Service Worker -->
+    <script src="/js/sw.js"></script>
+    
+    <!-- JavaScript da aplicação -->
+    <script src="/js/app.js"></script>
+</body>
+</html>
